@@ -17,6 +17,12 @@ eliteStats = eliteStats.rename(columns = {'Position (Primary)': 'Position'})
 elites = ['Arsenal', 'Barcelona', 'Bayern Munich', 'Inter Milan', 'Manchester City', 'Paris Saint-Germain', 'Real Madrid']
 years = [2022, 2023, 2024, 2025, 2026]
 
+forwards = eliteStats.loc[eliteStats['Position'] == 'Forward'].copy()
+mids = eliteStats.loc[eliteStats['Position'] == 'Midfielder'].copy()
+defs = eliteStats.loc[eliteStats['Position'] == 'Defender'].copy()
+gks = eliteStats.loc[eliteStats['Position'] == 'Goalkeeper'].copy()
+
+#CONVERTING CERTAIN STATS TO PER-90 FIGURES AND CALCULATING Z SCORES TO STANDARDIZE STATS
 eliteStats['Minutes (Total, Previous Year)'] = eliteStats['Minutes (Total, Previous Year)'].str.replace(',', '', regex = False)
 eliteStats['Minutes (Total, Previous Year)'] = eliteStats['Minutes (Total, Previous Year)'].astype(float)
 
@@ -39,3 +45,58 @@ eliteStats['Shooting Accuracy'] = eliteStats['Shooting Accuracy'].str.replace('%
 eliteStats['Shooting Accuracy'] = eliteStats['Shooting Accuracy'].astype(float)
 eliteStats['zSA'] = (eliteStats['Shooting Accuracy'] - eliteStats['Shooting Accuracy'].mean()) / eliteStats['Shooting Accuracy'].std()
 eliteStats['zPens'] = (eliteStats['Penalties / 90'] - eliteStats['Penalties / 90'].mean()) / eliteStats['Penalties / 90'].std()
+
+
+#HEAT MAP FOR AVERAGE GK STATS PER CLUB
+#Text matrix - raw (per-90) data
+gks['Pass Completion'] = gks['Pass Completion'].str.replace('%', '', regex = False)
+gks['Pass Completion'] = gks['Pass Completion'].astype(float)
+aveClubGkPass = [None] * 7
+for i in range(len(aveClubGkPass)):
+    aveClubGkPass[i] = (gks.loc[gks['Club'] == elites[i], 'Pass Completion']).mean()
+
+gks['Minutes (Total, Previous Year)'] = gks['Minutes (Total, Previous Year)'].str.replace(',', '', regex = False)
+gks['Minutes (Total, Previous Year)'] = gks['Minutes (Total, Previous Year)'].astype(float)
+gks['Saves / 90'] = (gks['Saves'] / gks['Minutes (Total, Previous Year)'].replace(0, np.nan))*90
+aveClubGkSaves = [None] * 7
+for i in range(len(aveClubGkSaves)):
+    aveClubGkSaves[i] = (gks.loc[gks['Club'] == elites[i], 'Saves / 90']).mean()
+
+gkAves = np.array([
+    aveClubGkPass,
+    aveClubGkSaves
+])
+
+#Color matrix - z scores
+gkZPass = (aveClubGkPass - eliteStats['Pass Completion'].mean()) / eliteStats['Pass Completion'].std()
+gkZSaves = (aveClubGkSaves - eliteStats['Saves / 90'].mean()) / eliteStats['Saves / 90'].std()
+
+gkZ = np.array([
+    gkZPass,
+    gkZSaves
+])
+
+#Heat map
+rows = ['Pass completion (%)', 'Saves / 90']
+cols = elites
+
+fig, ax = plt.subplots()
+im = ax.imshow(gkZ, cmap="YlOrRd")
+
+cbar = ax.figure.colorbar(im, ax=ax)
+cbar.ax.set_ylabel("z-score", rotation=-90, va="bottom")
+
+ax.set_xticks(np.arange(len(cols)), labels=cols)
+ax.set_yticks(np.arange(len(rows)), labels=rows)
+
+for i in range(len(rows)):
+    for j in range(len(cols)):
+        ax.text(j, i, f"{gkAves[i, j]:.2f}", ha="center", va="center", color="black")
+
+ax.set_title("Average Signing by Club - Goalkeeper, All Years")
+plt.xticks(rotation = 90)
+fig.tight_layout()
+plt.show()
+
+
+#DEFENDERS
