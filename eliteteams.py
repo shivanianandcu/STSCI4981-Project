@@ -4,6 +4,11 @@ import seaborn as sns
 import matplotlib.pyplot as plt
 import numpy as np
 
+plt.rcParams["font.family"] = "serif"
+plt.rcParams["font.serif"] = ["Georgia"] + plt.rcParams["font.serif"]
+plt.rcParams["axes.titleweight"] = "bold"
+plt.rcParams["figure.titleweight"] = "bold"
+
 champions = pd.read_csv("/Users/ShivaniAnand/Downloads/champions.csv")
 #print(champions.head())
 
@@ -30,8 +35,11 @@ for i in range(len(eliteFreq)):
     plt.vlines(x = eliteFreq[i], ymin = 0, ymax = champCount.loc[champCount['Club'] == eliteFreq[i], 'Appearances'], colors = 'red', linestyles = '--')
 
 plt.xticks(rotation = 90)
+plt.title('Frequency of Appearance in the UEFA Champions League Round of 16 (2021-2025)')
+plt.xlabel('Club')
+plt.ylabel('Number of Appearances\n2021-2025')
 plt.tight_layout() 
-#plt.show()
+plt.show()
 
 #CONSISTENCY
 champConsec = pd.DataFrame(index = np.arange(len(distinctTeams)), columns = ['Club', 'Max Appearance Streak'])
@@ -56,8 +64,12 @@ for i in range(len(eliteConsec)):
     plt.vlines(x = eliteConsec[i], ymin = 0, ymax = champConsec.loc[champConsec['Club'] == eliteConsec[i], 'Max Appearance Streak'], colors = 'red', linestyles = '--')
 
 plt.xticks(rotation = 90)
+plt.title('Longest Consecutive Appearance Streak in the UEFA Champions League Round of 16 (2021-2025)')
+plt.xlabel('Club')
+plt.ylabel('Longest Consecutive Appearance Streak\n2021-2025')
 plt.tight_layout() 
-#plt.show()
+plt.show()
+
 
 #OVERALL ELITES BY CHAMPIONS
 champOverall = pd.concat([champCount, champConsec.drop(columns = ['Club'])], axis = 1)
