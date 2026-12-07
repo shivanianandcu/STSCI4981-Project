@@ -2,6 +2,7 @@ import pandas as pd
 import seaborn as sns
 #import duckdb
 import matplotlib.pyplot as plt
+from matplotlib.ticker import MaxNLocator
 import numpy as np
 import statistics
 
@@ -68,7 +69,7 @@ medianForwards = pd.DataFrame({
     'Median Number of Inbound Transfer Deals Signed': None
 })
 for i in range(len(medianForwards)):
-    medianForwards['Median Number of Inbound Transfer Deals Signed'].iloc[i] = np.median([
+    medianForwards.loc[medianForwards.index[i], 'Median Number of Inbound Transfer Deals Signed'] = np.median([
         len(arsForwards.loc[arsForwards['Year of Transfer'] == medianForwards['Year'].iloc[i]]),
         len(barcForwards.loc[barcForwards['Year of Transfer'] == medianForwards['Year'].iloc[i]]),
         len(bayForwards.loc[bayForwards['Year of Transfer'] == medianForwards['Year'].iloc[i]]),
@@ -85,7 +86,7 @@ medianMids = pd.DataFrame({
     'Median Number of Inbound Transfer Deals Signed': None
 })
 for i in range(len(medianMids)):
-    medianMids['Median Number of Inbound Transfer Deals Signed'].iloc[i] = np.median([
+    medianMids.loc[medianMids.index[i], 'Median Number of Inbound Transfer Deals Signed'] = np.median([
         len(arsMids.loc[arsMids['Year of Transfer'] == medianMids['Year'].iloc[i]]),
         len(barcMids.loc[barcMids['Year of Transfer'] == medianMids['Year'].iloc[i]]),
         len(bayMids.loc[bayMids['Year of Transfer'] == medianMids['Year'].iloc[i]]),
@@ -102,7 +103,7 @@ medianDefs = pd.DataFrame({
     'Median Number of Inbound Transfer Deals Signed': None
 })
 for i in range(len(medianDefs)):
-    medianDefs['Median Number of Inbound Transfer Deals Signed'].iloc[i] = np.median([
+    medianDefs.loc[medianDefs.index[i], 'Median Number of Inbound Transfer Deals Signed'] = np.median([
         len(arsDefs.loc[arsDefs['Year of Transfer'] == medianDefs['Year'].iloc[i]]),
         len(barcDefs.loc[barcDefs['Year of Transfer'] == medianDefs['Year'].iloc[i]]),
         len(bayDefs.loc[bayDefs['Year of Transfer'] == medianDefs['Year'].iloc[i]]),
@@ -119,7 +120,7 @@ medianGks = pd.DataFrame({
     'Median Number of Inbound Transfer Deals Signed': None
 })
 for i in range(len(medianGks)):
-    medianGks['Median Number of Inbound Transfer Deals Signed'].iloc[i] = np.median([
+    medianGks.loc[medianGks.index[i], 'Median Number of Inbound Transfer Deals Signed'] = np.median([
         len(arsGks.loc[arsGks['Year of Transfer'] == medianGks['Year'].iloc[i]]),
         len(barcGks.loc[barcGks['Year of Transfer'] == medianGks['Year'].iloc[i]]),
         len(bayGks.loc[bayGks['Year of Transfer'] == medianGks['Year'].iloc[i]]),
@@ -136,7 +137,8 @@ labels = ['Forwards', 'Midfielders', 'Defenders', 'Goalkeepers']
 ySeries = [df.set_index('Year')['Median Number of Inbound Transfer Deals Signed'] for df in posMedians]
 combined = pd.concat(ySeries, axis=1)
 combined.columns = labels
-combined.plot.bar(rot=0, width=0.8)
+ax = combined.plot.bar(rot=0, width=0.8, colormap = 'viridis')
+ax.yaxis.set_major_locator(MaxNLocator(integer=True))
 plt.title('Median Number of Inbound Transfer Deals Signed, All Clubs (2022-2026)')
 plt.xlabel('Year')
 plt.ylabel('Median Number of Inbound Transfer Deals Signed')
@@ -150,7 +152,7 @@ meanForwards = pd.DataFrame({
     'Mean Number of Inbound Transfer Deals Signed': None
 })
 for i in range(len(meanForwards)):
-    meanForwards['Mean Number of Inbound Transfer Deals Signed'].iloc[i] = pd.Series([
+    meanForwards.loc[meanForwards.index[i], 'Mean Number of Inbound Transfer Deals Signed'] = pd.Series([
         len(arsForwards.loc[arsForwards['Year of Transfer'] == meanForwards['Year'].iloc[i]]),
         len(barcForwards.loc[barcForwards['Year of Transfer'] == meanForwards['Year'].iloc[i]]),
         len(bayForwards.loc[bayForwards['Year of Transfer'] == meanForwards['Year'].iloc[i]]),
@@ -166,7 +168,7 @@ meanMids = pd.DataFrame({
     'Mean Number of Inbound Transfer Deals Signed': None
 })
 for i in range(len(meanMids)):
-    meanMids['Mean Number of Inbound Transfer Deals Signed'].iloc[i] = pd.Series([
+    meanMids.loc[meanMids.index[i], 'Mean Number of Inbound Transfer Deals Signed'] = pd.Series([
         len(arsMids.loc[arsMids['Year of Transfer'] == meanMids['Year'].iloc[i]]),
         len(barcMids.loc[barcMids['Year of Transfer'] == meanMids['Year'].iloc[i]]),
         len(bayMids.loc[bayMids['Year of Transfer'] == meanMids['Year'].iloc[i]]),
@@ -182,7 +184,7 @@ meanDefs = pd.DataFrame({
     'Mean Number of Inbound Transfer Deals Signed': None
 })
 for i in range(len(meanDefs)):
-    meanDefs['Mean Number of Inbound Transfer Deals Signed'].iloc[i] = pd.Series([
+    meanDefs.loc[meanDefs.index[i], 'Mean Number of Inbound Transfer Deals Signed'] = pd.Series([
         len(arsDefs.loc[arsDefs['Year of Transfer'] == meanDefs['Year'].iloc[i]]),
         len(barcDefs.loc[barcDefs['Year of Transfer'] == meanDefs['Year'].iloc[i]]),
         len(bayDefs.loc[bayDefs['Year of Transfer'] == meanDefs['Year'].iloc[i]]),
@@ -198,7 +200,7 @@ meanGks = pd.DataFrame({
     'Mean Number of Inbound Transfer Deals Signed': None
 })
 for i in range(len(meanGks)):
-    meanGks['Mean Number of Inbound Transfer Deals Signed'].iloc[i] = pd.Series([
+    meanGks.loc[meanGks.index[i], 'Mean Number of Inbound Transfer Deals Signed'] = pd.Series([
         len(arsGks.loc[arsGks['Year of Transfer'] == meanGks['Year'].iloc[i]]),
         len(barcGks.loc[barcGks['Year of Transfer'] == meanGks['Year'].iloc[i]]),
         len(bayGks.loc[bayGks['Year of Transfer'] == meanGks['Year'].iloc[i]]),
@@ -214,9 +216,9 @@ labels2 = ['Forwards', 'Midfielders', 'Defenders', 'Goalkeepers']
 ySeries2 = [df.set_index('Year')['Mean Number of Inbound Transfer Deals Signed'] for df in posMeans]
 combined = pd.concat(ySeries2, axis=1)
 combined.columns = labels2
-ax = combined.plot.bar(rot=0, width=0.8)
+ax = combined.plot.bar(rot=0, width=0.8, colormap = 'viridis')
 for container in ax.containers:
-    ax.bar_label(container, fmt='%.2f', padding=3)
+    ax.bar_label(container, fmt='%.2f', fontsize = 'x-small', padding=3)
 ax.margins(y=0.15)
 plt.title('Mean Number of Inbound Transfer Deals Signed, All Clubs (2022-2026)')
 plt.xlabel('Year')
@@ -229,50 +231,50 @@ plt.legend(fontsize = 'small')
 arsQuants = [None] * 7
 for i in range(len(years)):
     arsQuants[i] = len(arsenal.loc[arsenal['Year of Transfer'] == years[i]])
-arsQuants[6] = np.median([arsQuants[i] for i in [1, 2, 3, 4, 5]])
-arsQuants[7] = np.mean([arsQuants[i] for i in [1, 2, 3, 4, 5]])
-print(arsQuants)
+arsQuants[5] = np.median([arsQuants[i] for i in [0, 1, 2, 3, 4]])
+arsQuants[6] = np.mean([arsQuants[i] for i in [0, 1, 2, 3, 4]])
+print(arsQuants[5])
 
 barcQuants = [None] * 7
 for i in range(len(years)):
     barcQuants[i] = len(barcelona.loc[barcelona['Year of Transfer'] == years[i]])
-barcQuants[6] = np.median([barcQuants[i] for i in [1, 2, 3, 4, 5]])
-barcQuants[7] = np.mean([barcQuants[i] for i in [1, 2, 3, 4, 5]])
+barcQuants[5] = np.median([barcQuants[i] for i in [0, 1, 2, 3, 4]])
+barcQuants[6] = np.mean([barcQuants[i] for i in [0, 1, 2, 3, 4]])
 print(barcQuants)
 
 bayQuants = [None] * 7
 for i in range(len(years)):
     bayQuants[i] = len(bayern.loc[bayern['Year of Transfer'] == years[i]])
-bayQuants[6] = np.median([bayQuants[i] for i in [1, 2, 3, 4, 5]])
-bayQuants[7] = np.mean([bayQuants[i] for i in [1, 2, 3, 4, 5]])
+bayQuants[5] = np.median([bayQuants[i] for i in [0, 1, 2, 3, 4]])
+bayQuants[6] = np.mean([bayQuants[i] for i in [0, 1, 2, 3, 4]])
 print(bayQuants)
 
 interQuants = [None] * 7
 for i in range(len(years)):
     interQuants[i] = len(inter.loc[inter['Year of Transfer'] == years[i]])
-interQuants[6] = np.median([interQuants[i] for i in [1, 2, 3, 4, 5]])
-interQuants[7] = np.mean([interQuants[i] for i in [1, 2, 3, 4, 5]])
+interQuants[5] = np.median([interQuants[i] for i in [0, 1, 2, 3, 4]])
+interQuants[6] = np.mean([interQuants[i] for i in [0, 1, 2, 3, 4]])
 print(interQuants)
 
 mcQuants = [None] * 7
 for i in range(len(years)):
     mcQuants[i] = len(mc.loc[mc['Year of Transfer'] == years[i]])
-mcQuants[6] = np.median([mcQuants[i] for i in [1, 2, 3, 4, 5]])
-mcQuants[7] = np.mean([mcQuants[i] for i in [1, 2, 3, 4, 5]])
+mcQuants[5] = np.median([mcQuants[i] for i in [0, 1, 2, 3, 4]])
+mcQuants[6] = np.mean([mcQuants[i] for i in [0, 1, 2, 3, 4]])
 print(mcQuants)
 
 psgQuants = [None] * 7
 for i in range(len(years)):
     psgQuants[i] = len(psg.loc[psg['Year of Transfer'] == years[i]])
-psgQuants[6] = np.median([psgQuants[i] for i in [1, 2, 3, 4, 5]])
-psgQuants[7] = np.mean([psgQuants[i] for i in [1, 2, 3, 4, 5]])
+psgQuants[5] = np.median([psgQuants[i] for i in [0, 1, 2, 3, 4]])
+psgQuants[6] = np.mean([psgQuants[i] for i in [0, 1, 2, 3, 4]])
 print(psgQuants)
 
 rmQuants = [None] * 7
 for i in range(len(years)):
     rmQuants[i] = len(rm.loc[rm['Year of Transfer'] == years[i]])
-rmQuants[6] = np.median([rmQuants[i] for i in [1, 2, 3, 4, 5]])
-rmQuants[7] = np.mean([rmQuants[i] for i in [1, 2, 3, 4, 5]])
+rmQuants[5] = np.median([rmQuants[i] for i in [0, 1, 2, 3, 4]])
+rmQuants[6] = np.mean([rmQuants[i] for i in [0, 1, 2, 3, 4]])
 print(rmQuants)
 
 medianClubData = np.array([
@@ -285,12 +287,11 @@ medianClubData = np.array([
     rmQuants
 ])
 
-elitesCopy = elites.append('Median', 'Mean')
-rows = elitesCopy
-cols = [str(i) for i in years]
+rows = elites
+cols = ['2022', '2023', '2024', '2025', '2026', 'Median', 'Mean']
 
 fig, ax = plt.subplots()
-im = ax.imshow(medianClubData, cmap="Blues")
+im = ax.imshow(medianClubData, cmap="YlOrRd")
 
 cbar = ax.figure.colorbar(im, ax=ax)
 cbar.ax.set_ylabel("Intensity", rotation=-90, va="bottom")
@@ -300,8 +301,9 @@ ax.set_yticks(np.arange(len(rows)), labels=rows)
 
 for i in range(len(rows)):
     for j in range(len(cols)):
-        ax.text(j, i, medianClubData[i, j], ha="center", va="center", color="white")
+        ax.text(j, i, medianClubData[i, j], ha="center", va="center", color="black")
 
-ax.set_title("Basic Matplotlib Heatmap")
+plt.axvline(x=4.5, color='white', linewidth=6)
+ax.set_title("Number of Inbound Transfers Deals (2022-2026), Each Club")
 fig.tight_layout()
 plt.show()
