@@ -4,4 +4,9 @@ import seaborn as sns
 import matplotlib.pyplot as plt
 import numpy as np
 
-eliteData = pd.DataFrame()
+eliteStats = pd.read_csv("/Users/ShivaniAnand/Downloads/eliteStatsUSDFinalREAL.csv")
+print(eliteStats.head())
+
+
+
+
